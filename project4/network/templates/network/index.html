@@ -1,0 +1,88 @@
+{% extends "network/layout.html" %}
+
+{% block body %}
+    <h2>All posts</h2>
+    <div class="container">
+        <div class="all-posts">
+            {% for post in page %}
+                <div class="card m-3 p-3">
+                    <h4 class="card-title">
+                        <a href="{% url 'profile' post.author.id 1 %}">{{post.author.username}}</a>
+                    </h4>
+                    <p class="card-text post-content">{{post.content}}</p>
+                    {% if post.img %}
+                        <img class="post-img" src="{{post.img.url}}" alt="">
+                    {% endif %}
+                    <p class="text-muted small mt-2">{{post.timestamp}}</p>
+                    <p class="post-likes">❤️ <span>{{post.likes.count}}</span> Likes</p>
+                    {% if user.is_authenticated %}
+                            <div class="post-actions">
+                                {% if user.username == post.author.username %}
+                                    <button type="button" data-id="{{post.id}}" class="post-edit-btn">Edit</button>
+                                {% endif %}
+                                {% if user.username == post.author.username %}
+                                    <form action="{% url 'delete_post' post.id %}" method="POST">
+                                        {% csrf_token %}
+                                        <button type="submit" class="post-delete-btn">Delete</button>
+                                    </form>
+                                {% endif %}
+                                {% if user.is_authenticated %}
+                                    <button type="button" class="like-btn" data-id="{{post.id}}">
+                                        {% if user in post.likes.all %}
+                                            Unlike
+                                        {% else %}
+                                            Like
+                                        {% endif %}
+                                    </button>
+                                {% endif %}
+                            </div>
+                    {% endif %}
+                    <div class="post-comments-container">
+                        {% if post.comments.all %}
+                            <div class="post-comments">
+                                {% for comment in post.comments.all %}
+                                    <div class="post-comment">
+                                        <div class="post-comment-author">
+                                            {% if comment.author.profile.avatar %}
+                                                <img src="{{comment.author.profile.avatar.url}}" alt="avatar">
+                                            {% else %}
+                                                <img src="/media/default.png" alt="avatar">
+                                            {% endif %}
+                                            <a href="{% url 'profile' comment.author.id 1 %}">{{comment.author.username}}</a>
+                                            <strong class="post-comment-time">{{comment.timestamp}}</strong>
+                                        </div>
+                                        <div class="post-comment-content">{{comment.content}}</div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        {% if user.is_authenticated %}
+                            <form class="comments-form" action="{% url 'handle_comments' post.id %}" method="POST">
+                                {% csrf_token %}
+                                <textarea name="comment" class="comment-field" rows="5" cols="25" placeholder="Write your comment here"></textarea>
+                                <button type="submit" class="comment-btn">Comment post</button>
+                            </form>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        <div class="pagination">
+            <span class="step-links">
+                {% if page.has_previous %}
+                    <a href="{% url 'index' 1 %}">&laquo; first</a>
+                    <a href="{% url 'index' page.previous_page_number %}">previous</a>
+                {% endif %}
+        
+                <span class="current">
+                    Page {{ page.number }} of {{ page.paginator.num_pages }}.
+                </span>
+        
+                {% if page.has_next %}
+                    <a href="{% url 'index' page.next_page_number %}">next</a>
+                    <a href="{% url 'index' page.paginator.num_pages %}">last &raquo;</a>
+                {% endif %}
+            </span>
+        </div>
+    </div>
+{% endblock %}

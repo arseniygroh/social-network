@@ -1,0 +1,13 @@
+{% extends "network/layout.html" %}
+
+{% block body %}
+    <h2>Create a new post</h2>
+    <form class="create-form" action="{% url 'create' %}" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="create-form__inputs">
+            <textarea name="content" rows="5" cols="25" placeholder="Content..."></textarea>
+            <input type="file" name="img" accept="image/*">
+        </div>
+        <button class="create-form__btn" type="submit">Post</button>
+    </form>
+{% endblock body %}

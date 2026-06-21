@@ -1,0 +1,23 @@
+{% extends "network/layout.html" %}
+
+{% block body %}
+    <h2>Profile settings</h2>
+    <form class="profile-update-form" action="{% url 'edit_profile' %}" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% if user.profile.avatar %}
+                <div class="current-avatar">
+                    <p>Current Avatar:</p>
+                    <img src="{{user.profile.avatar.url}}" alt="avatar">
+                </div>
+        {% endif %}
+        <div class="new-avatar-block">
+            <label for="avatar">Upload New Avatar:</label>
+            <input type="file" id="avatar" name="avatar" accept="image/*">
+        </div>
+        <div class="new-bio-block">
+            <label for="bio">About Me:</label>
+            <textarea id="bio" name="bio" rows="4">{{user.profile.bio}}</textarea>
+        </div>
+        <button type="submit" onclick="confirm('Save changes?')">Save Changes</button>
+    </form>
+{% endblock body %}

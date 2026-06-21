@@ -1,0 +1,335 @@
+body {
+    background-color: #f5f8fa;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.body {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 20px 10px;
+}
+
+h2 {
+    text-align: center;
+    font-size: 2.5rem;
+}
+
+
+.navbar {
+    background-color: #fff !important;
+    border-bottom: 1px solid #e1e8ed;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: rgb(55, 167, 236) !important;
+}
+
+.card {
+    border: 1px solid #e1e8ed;
+    border-radius: 12px;
+    margin-bottom: 15px !important;
+    background-color: #fff;
+}
+
+.card-title a {
+    color: #14171a;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 1.1rem;
+}
+
+.card-title a:hover {
+    text-decoration: underline;
+}
+
+.post-img {
+    max-width: 100%;
+    border-radius: 10px;
+    margin-top: 10px;
+    border: 1px solid #e1e8ed;
+}
+
+
+.post-actions {
+    display: flex;
+    align-items: center; 
+    gap: 15px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.post-actions form {
+    margin: 0;
+    display: flex; 
+}
+
+.post-edit-btn, .post-delete-btn, .like-btn, .save-btn {
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: background-color 0.2s ease;
+    cursor: pointer;
+}
+
+.like-btn {
+    width: fit-content;
+}
+
+.post-edit-btn { 
+    background-color: rgb(55, 167, 236);
+    color: #fff;
+} 
+.post-edit-btn:hover { 
+    background-color: rgb(28, 158, 239);
+}
+
+.post-delete-btn { 
+    background-color: rgb(224, 36, 52); 
+    color: #fff;
+} 
+.post-delete-btn:hover { 
+    background-color: rgb(252, 44, 61); 
+}
+
+.save-btn {
+    background-color: rgb(27, 176, 27);
+    color: #fff;
+}
+
+.save-btn:hover {
+    background-color: rgb(22, 202, 22);
+}
+
+
+.post-comments-container {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #e1e8ed;
+}
+
+.post-comment {
+    background-color: #f0f0f0;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.post-comment-author img {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 8px;
+}
+
+.post-comment-time {
+    font-size: 0.8rem;
+    color: rgb(126, 147, 165);
+    margin-left: 10px;
+}
+
+.comment-field {
+    width: 100%;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 10px;
+    resize: vertical;
+}
+
+.comment-btn {
+    background-color: rgb(55, 167, 236);
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    text-align: center;
+    padding: 6px 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.comment-btn:hover {
+    background-color: rgb(28, 158, 239);
+}
+
+
+.profile__header {
+    background-color: #fff;
+    border: 1px solid #e1e8ed;
+    border-radius: 12px;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.header-profile__user img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+.header-profile__user h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+
+.header-profile__follow {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 15px 0 20px 0;
+    color: rgb(126, 147, 165);
+    font-size: 1.1rem;
+}
+
+.follow-btn {
+    background-color: rgb(55, 167, 236);
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 25px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.follow-btn:hover {
+    background-color: rgb(28, 158, 239);
+}
+
+.follow-btn:contains("Unfollow") {
+    background-color: rgb(224, 36, 52); 
+}
+.follow-btn:contains("Unfollow"):hover {
+    background-color: rgb(252, 44, 61); 
+}
+
+.header-profile__bio {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #e1e8ed;
+    font-size: 1rem;
+    line-height: 1.5;
+    max-width: 500px;
+    margin-inline: auto;
+}
+
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+    margin-bottom: 40px;
+}
+
+.step-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #fff;
+    padding: 8px 15px;
+    border-radius: 30px;
+    border: 1px solid #e1e8ed;
+}
+
+.step-links a {
+    text-decoration: none;
+    color: rgb(55, 167, 236);
+    font-weight: 600;
+    font-size: 1rem;
+    transition: color 0.2s ease;
+}
+
+.step-links a:hover {
+    color: rgb(98, 195, 255);
+}
+
+.step-links .current {
+    color: rgb(126, 147, 165);
+    font-size: 1rem;
+    font-weight: 500;
+    margin: 0 10px;
+}
+
+
+.profile-update-form, .create-form {
+    background-color: #fff;
+    border: 1px solid #e1e8ed;
+    border-radius: 12px;
+    padding: 30px;
+    max-width: 500px;
+    margin: 30px auto;
+}
+
+.current-avatar {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.current-avatar p {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.current-avatar img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.new-avatar-block:not(:last-child), .new-bio-block:not(:last-child) {
+    margin-bottom: 20px;
+}
+
+.new-avatar-block label, .new-bio-block label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+
+.new-bio-block textarea, .create-form__inputs textarea {
+    width: 100%;
+    border: 1px solid #e1e8ed;
+    border-radius: 8px;
+    padding: 12px;
+    font-family: inherit;
+    resize: vertical;
+}
+
+
+.profile-update-form button, .create-form__btn  {
+    background-color: rgb(55, 167, 236);
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    padding: 12px 20px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    width: 100%;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+}
+
+.profile-update-form button:hover, .create-form__btn:hover {
+    background-color: rgb(98, 195, 255);
+}
+
+
+.create-form__inputs:not(:last-child) {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    row-gap: 25px;
+}
+
